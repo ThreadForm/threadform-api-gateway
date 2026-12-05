@@ -26,10 +26,13 @@ public class GatewayRoutes {
 		return proxy("catalog", "/api/catalog/**", catalogUrl)
 				.and(proxy("auth", "/api/auth/**", authUrl))
 				.and(proxy("cart", "/api/cart/**", cartUrl))
+				.and(proxy("account-cart", "/api/account/cart/**", cartUrl))
 				.and(proxy("orders", "/api/orders/**", ordersUrl))
+				.and(proxy("account-orders", "/api/account/orders/**", ordersUrl))
 				.and(proxy("inventory", "/api/inventory/**", inventoryUrl))
 				.and(proxy("payments", "/api/payments/**", paymentsUrl))
-				.and(proxy("notifications", "/api/notifications/**", notificationsUrl));
+				.and(proxy("notifications", "/api/notifications/**", notificationsUrl))
+				.and(proxy("account-notifications", "/api/account/notifications/**", notificationsUrl));
 	}
 
 	private RouterFunction<ServerResponse> proxy(String routeId, String pathPattern, String destination) {
