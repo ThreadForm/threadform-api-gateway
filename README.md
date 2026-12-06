@@ -35,9 +35,10 @@ The Gateway validates HS256 JWTs issued by Auth. Set the same Base64-encoded
 available without an account; if a token is supplied, guest paths must match
 its subject. Account cart, order, and notification routes require a token whose
 subject matches the account ID in the path. Guest-cart merge is available only
-under the authenticated `/api/account/cart/{accountId}/merge` route. Payment,
-inventory reservation, and notification creation routes are not exposed
-through the Gateway.
+under the authenticated `/api/account/cart/{accountId}/merge` route. Customers
+submit mock payment details through the owner-checked order payment routes; raw
+`/api/payments/**`, inventory reservation, and notification creation routes
+are not exposed through the Gateway.
 
 The Compose stack publishes service ports for local development. Direct calls
 to those ports bypass Gateway authorization; keep service ports private in a

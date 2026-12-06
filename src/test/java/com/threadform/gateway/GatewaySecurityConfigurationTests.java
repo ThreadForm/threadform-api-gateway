@@ -38,9 +38,22 @@ class GatewaySecurityConfigurationTests {
 		assertTrue(configuration.accountOwner().authorize(
 				() -> jwtAuthentication(ACCOUNT_ID),
 				context("/api/account/orders/" + ACCOUNT_ID)).isGranted());
+		assertTrue(configuration.accountOwner().authorize(
+				() -> jwtAuthentication(ACCOUNT_ID),
+				context("/api/account/orders/" + ACCOUNT_ID + "/order-id/payment")).isGranted());
 		assertFalse(configuration.accountOwner().authorize(
 				() -> jwtAuthentication("2f7e4c64-13e7-4a2e-96db-62d81a287f90"),
 				context("/api/account/orders/" + ACCOUNT_ID)).isGranted());
+	}
+
+	@Test
+	void nestedGuestPaymentRoutesRemainBoundToTheGuestOwner() {
+		assertTrue(configuration.guestOwner().authorize(
+				() -> anonymousAuthentication(),
+				context("/api/orders/" + ACCOUNT_ID + "/order-id/payment")).isGranted());
+		assertFalse(configuration.guestOwner().authorize(
+				() -> jwtAuthentication("2f7e4c64-13e7-4a2e-96db-62d81a287f90"),
+				context("/api/orders/" + ACCOUNT_ID + "/order-id/payment")).isGranted());
 	}
 
 	@Test
